@@ -1,0 +1,47 @@
+name: synapse-cd-$(Date:yyyyMMdd)$(Rev:.r)
+
+trigger: none
+
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  - group: synapse-cd-vars
+  - name: azureSubscription
+    value: 'synapse-arm-service-connection'
+
+stages:
+  - stage: DeploySynapse
+    displayName: Deploy Synapse workspace
+    jobs:
+      - deployment: Deploy
+        displayName: Deploy ARM template
+        environment: synapse-dev
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - download: current
+                  artifact: synapse-arm-templates
+
+                - task: AzureResourceManagerTemplateDeployment@3
+                  displayName: Deploy Synapse ARM templates
+                  inputs:
+                    deploymentScope: 'Resource Group'
+                    azureResourceManagerConnection: $(azureSubscription)
+                    subscriptionId: $(azureSubscriptionId)
+                    action: 'Create Or Update Resource Group'
+                    resourceGroupName: $(resourceGroupName)
+                    location: $(azureLocation)
+                    templateLocation: 'Linked artifact'
+                    csmFile: '$(Pipeline.Workspace)/synapse-arm-templates/TemplateForWorkspace.json'
+                    csmParametersFile: '$(Pipeline.Workspace)/synapse-arm-templates/TemplateParametersForWorkspace.json'
+                    overrideParameters: >-
+                      -workspaceName "$(synapseWorkspaceName)"
+                      -defaultDataLakeStorageAccountName "$(dataLakeStorageAccountName)"
+                      -defaultDataLakeStorageFilesystemName "$(dataLakeStorageFilesystemName)"
+                      -sqlAdministratorLogin "$(sqlAdministratorLogin)"
+                      -sqlAdministratorLoginPassword "$(sqlAdministratorLoginPassword)"
+                    deploymentMode: 'Incremental'
