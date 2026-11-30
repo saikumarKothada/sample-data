@@ -38,10 +38,5 @@ stages:
                     templateLocation: 'Linked artifact'
                     csmFile: '$(Pipeline.Workspace)/synapse-arm-templates/TemplateForWorkspace.json'
                     csmParametersFile: '$(Pipeline.Workspace)/synapse-arm-templates/TemplateParametersForWorkspace.json'
-                    overrideParameters: >-
-                      -workspaceName "$(synapseWorkspaceName)"
-                      -defaultDataLakeStorageAccountName "$(dataLakeStorageAccountName)"
-                      -defaultDataLakeStorageFilesystemName "$(dataLakeStorageFilesystemName)"
-                      -sqlAdministratorLogin "$(sqlAdministratorLogin)"
-                      -sqlAdministratorLoginPassword "$(sqlAdministratorLoginPassword)"
+                    overrideParameters: 'asahsakkklkshkhkfdsjgfdjvjdjgjdjdvvhdfldjfdjfldfjdfjrlfjjfrelfrjfldflkdjflkjljdlfjdljfdlkfjdlkfjdlkfdljfdlkjlkjfefjgrfsdfhefdv kjdkvcfdgfieufojnceiufyureytcndfjoifjveifhvafsbdkkfgfeiw  rhfafdcnnoeifhoidnci rihirufecniewhc duycgfeiugfehgfietwrewhvdcgshfliewftiiuetefhefcbv;ewyefdh;vdcgdvc;hewfgewfegfvfc ssfiesfgeifgeifgeufiewgf'
                     deploymentMode: 'Incremental'
